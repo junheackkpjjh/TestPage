@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>My Pages</title>
+</head>
+<body>
+  <!-- 별들이 생성될 공간 -->
+  <div id="star-container"></div>
+
+  <script>
+    const container = document.getElementById('star-container');
+    const starCount = 15; // 별의 개수
+    const stars = [];
+
+    // 1. 초기 별 생성 및 화면에 무작위 배치
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      
+      const initialX = Math.random() * 100;
+      const initialY = Math.random() * 100;
+      
+      star.style.left = `${initialX}%`;
+      star.style.top = `${initialY}%`;
+      
+      // 별마다 크기를 4px ~ 10px 사이로 다양하게 지정
+      const size = Math.random() * 8 + 6;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+
+      container.appendChild(star);
+      stars.push(star);
+    }
+
+    // 2. 1초마다 모든 별의 위치를 무작위로 변경하는 함수
+    function moveStars() {
+      stars.forEach(star => {
+        const nextX = Math.random() * 100;
+        const nextY = Math.random() * 100;
+        
+        star.style.left = `${nextX}%`;
+        star.style.top = `${nextY}%`;
+      });
+    }
+
+    // 3. 1초(1000ms) 간격으로 함수를 반복 실행
+    setInterval(moveStars, 2500);
+  </script>
+  <div class="main">
+    <div class="main-grid">
+      <div class="image">
+        <p>이미지 <br>업로드 예정</p>
+      </div>
+      <div class="title">
+        <h1>장준혁</h1>
+        <p>네트워크 엔지니어</p>
+      </div>
+      <div class="content">
+        <p>안녕하세요. 네트워크 엔지니어 장준혁입니다.<br>
+        네트워크 토폴로지와 서버에 대한 문제를 공부하고<br>
+        출제하는 취미를 가지고 있습니다.<br>
+        리그오브레전드 이스포츠 정말 좋아합니다.<br>
+        경기도 직관 가면서 열심히 T1 응원하고 있습니다.</p>
+      </div>
+      <div class="sns">
+        <div class="instagram">
+          <div class="svg">
+            <img src="logo_img/Instagram_logo.png" alt="#">
+          </div>
+        </div>
+        <div class="github">
+          <div class="svg">
+            <img src="logo_img/github_logo.png" alt="#">
+          </div>
+        </div>
+        <div class="discord">
+          <div class="svg">
+            <img src="logo_img/discord_logo.webp" alt="#">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-grid">
+      <div class="grid-container">
+        <div class="img-grid">
+          <img src="bg_img/img1.jpg" alt="#">  
+        </div>
+        <div class="img-grid">
+          <img src="bg_img/img2.jpg" alt="#">  
+        </div>
+        <div class="img-grid">
+          <img src="bg_img/img3.jpg" alt="#">
+        </div>
+        <div class="img-grid">
+          <img src="bg_img/img4.jpg" alt="#">
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
